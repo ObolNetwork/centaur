@@ -77,6 +77,10 @@ _shutting_down = False
 
 SHUTDOWN_DRAIN_TIMEOUT_S = float(os.getenv("SHUTDOWN_DRAIN_TIMEOUT_S", "25"))
 
+# With anyio >= 4.17, cancelling awatch() waits for its poll thread, which only
+# returns after rust_timeout (5 s by default), so shutdown took 5 s.
+WATCH_TIMEOUT_MS = 500
+
 
 def is_shutting_down() -> bool:
     return _shutting_down
@@ -134,7 +138,7 @@ async def _watch_tools(pm: ToolManager) -> None:
 
     watch_dirs = [d for d in pm.tools_dirs if d.exists()]
     log.info("tool_watcher_started", paths=[str(d) for d in watch_dirs])
-    async for changes in awatch(*watch_dirs):
+    async for changes in awatch(*watch_dirs, rust_timeout=WATCH_TIMEOUT_MS):
         changed_files = [str(p) for _, p in changes]
         log.info("tool_files_changed", files=changed_files)
         try:
@@ -155,7 +159,7 @@ async def _watch_workflows() -> None:
     if not watch_dirs:
         return
     log.info("workflow_watcher_started", paths=[str(d) for d in watch_dirs])
-    async for changes in awatch(*watch_dirs):
+    async for changes in awatch(*watch_dirs, rust_timeout=WATCH_TIMEOUT_MS):
         changed_files = [str(p) for _, p in changes]
         log.info("workflow_files_changed", files=changed_files)
         try:

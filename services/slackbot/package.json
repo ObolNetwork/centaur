@@ -24,10 +24,10 @@
     "@opentelemetry/sdk-trace-node": "^2.7.1",
     "@opentelemetry/semantic-conventions": "^1.41.1",
     "@slack/types": "^2.19.0",
-    "@slack/web-api": "^7.15.2",
+    "@slack/web-api": "^7.19.0",
     "@std/ulid": "npm:@jsr/std__ulid",
-    "hono": "^4.12.18",
-    "zod": "^4.4.3"
+    "hono": "^4.13.28",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@total-typescript/ts-reset": "^0.6.1",
