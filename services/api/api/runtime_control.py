@@ -216,12 +216,12 @@ def _agent_session_title(
 
 # ── Per-message header (rendered italic at the top of every assistant message) ──
 
-_DEFAULT_CLAUDE_MODEL = "claude-opus-4-8"
+_DEFAULT_CLAUDE_MODEL = "claude-opus-5-6"
 
 _CLAUDE_MODEL_ALIASES: dict[str, str] = {
     "opus": _DEFAULT_CLAUDE_MODEL,
-    "sonnet": "claude-sonnet-4-6",
-    "haiku": "claude-haiku-4-5",
+    "sonnet": "claude-sonnet-5-6",
+    "haiku": "claude-haiku-5-5",
 }
 
 
